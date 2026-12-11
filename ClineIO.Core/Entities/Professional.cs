@@ -6,7 +6,7 @@ public class Professional : Person
 {
     protected Professional() : base() => AppointmentsAsProfessional = [];
 
-    public Professional(string documentNumber, string fullname, string email, string phoneNumber, string zipCode, string passWord, string credential) : base(documentNumber, fullname, email, phoneNumber, zipCode, passWord)
+    public Professional(string documentNumber, string fullname, string email, string phoneNumber, string zipCode, string passwordHash, string credential, Role role) : base(documentNumber, fullname, email, phoneNumber, zipCode, passwordHash, role)
     {
         Credential = credential;
         AppointmentsAsProfessional = [];

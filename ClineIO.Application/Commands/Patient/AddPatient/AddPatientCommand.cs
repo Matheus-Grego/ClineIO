@@ -17,5 +17,5 @@ public class AddPatientCommand : IRequest<Result>
     public char Gender { get; set; }
     public string Password { get; set; }
     
-    public Core.Entities.Patient ToEntity() => new (DocumentNumber, FullName, Email, PhoneNumber, ZipCode, PasswordHash.HashPassword(Password));
+    public Core.Entities.Patient ToEntity(Role role) => new (DocumentNumber, FullName, Email, PhoneNumber, ZipCode, PasswordHash.HashPassword(Password), role);
 }

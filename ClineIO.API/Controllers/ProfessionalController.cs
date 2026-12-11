@@ -4,6 +4,7 @@ using ClineIO.Application.Commands.Professional.UpdateProfessional;
 using ClineIO.Application.Queries.Professionals.GetAllProfessionals;
 using ClineIO.Application.Queries.Professionals.GetProfessionalById;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
@@ -42,12 +43,13 @@ public class ProfessionalController : ControllerBase
     }
 
     [HttpPost]
+    [AllowAnonymous]
     public async Task<IActionResult> AddProfessional(AddProfessionalCommand command)
     {
         var result = await _mediator.Send(command);
         if (!result.IsSuccess)
         {
-            return BadRequest();
+            return BadRequest(new { result.Message });
         }
         return NoContent();
     }
@@ -58,7 +60,7 @@ public class ProfessionalController : ControllerBase
         command.Id = id;
         var result = await _mediator.Send(command);
         if (!result.IsSuccess)
-            return BadRequest();
+            return BadRequest(new { result.Message });
         
         return NoContent();
     }

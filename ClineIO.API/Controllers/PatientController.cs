@@ -6,6 +6,7 @@ using ClineIO.Application.Queries.Patient.GetPatientByEmail;
 using ClineIO.Application.Queries.Patient.GetPatientById;
 using ClineIO.Application.Queries.Patient.GetPatientByPhone;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.VisualBasic;
 
@@ -43,12 +44,13 @@ public class PatientController : ControllerBase
     }
     
     [HttpPost]
+    [AllowAnonymous]
     public async Task<IActionResult> AddPatient([FromBody] AddPatientCommand request)
     {
         var result = await _mediator.Send(request);
         if (!result.IsSuccess)
         {
-            return BadRequest();
+            return BadRequest(new { result.Message });
         }
         return NoContent();
     }
@@ -59,7 +61,7 @@ public class PatientController : ControllerBase
         request.Id = id;
         var result = await _mediator.Send(request);
         if(!result.IsSuccess){
-            return BadRequest();
+            return BadRequest(new { result.Message });
         }
         return NoContent();
     }
@@ -96,10 +98,4 @@ public class PatientController : ControllerBase
         return Ok(result);
     }
 
-    [HttpPost("login")]
-    public async Task<IActionResult> Login()
-    {
-        return NoContent();
-    }
-    
 }

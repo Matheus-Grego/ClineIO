@@ -13,6 +13,8 @@ public class DbContextClineIO : DbContext
         
     }
     
+    public DbSet<Role> Roles { get; set; }
+    public DbSet<User> Users { get; set; }
     public DbSet<Appointment>  Appointments { get; set; }
     public DbSet<Professional>  Professionals { get; set; }
     public DbSet<Patient> Patients { get; set; }
@@ -48,15 +50,44 @@ public class DbContextClineIO : DbContext
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
+        builder.Entity<Role>(e =>
+        {
+            e.ToTable("Roles");
+            e.HasKey(r => r.Id);
+            e.Property(r => r.Name).IsRequired().HasMaxLength(64);
+            e.HasIndex(r => r.Name).IsUnique();
+        });
+
+        builder.Entity<User>(e =>
+        {
+            e.ToTable("Users");
+            e.HasKey(u => u.Id);
+            e.Property(u => u.Email).IsRequired().HasMaxLength(256);
+            e.Property(u => u.PasswordHash).IsRequired();
+            e.HasOne(u => u.Role)
+                .WithMany()
+                .HasForeignKey(u => u.RoleId)
+                .OnDelete(DeleteBehavior.Restrict);
+            e.HasIndex(u => u.Email).IsUnique().HasFilter("\"IsDeleted\" = false");
+        });
+
         builder.Entity<Professional>(e =>
             {
                 e.HasKey(u => u.Id);
+                e.HasOne(p => p.User)
+                    .WithOne()
+                    .HasForeignKey<Professional>(p => p.Id)
+                    .OnDelete(DeleteBehavior.Restrict);
             }
 
         );
         builder.Entity<Patient>(e =>
             {
                 e.HasKey(u => u.Id);
+                e.HasOne(p => p.User)
+                    .WithOne()
+                    .HasForeignKey<Patient>(p => p.Id)
+                    .OnDelete(DeleteBehavior.Restrict);
             }
         );
 

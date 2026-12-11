@@ -15,8 +15,7 @@ public class TenentRepository : ITenentRepository
     {
         return await _context.Tenents.AsNoTracking()
             .Where(x => !x.IsDeleted)
-            .Skip((pageNumber.Value - 1) * pageSize.Value)
-            .Take(pageSize.Value)
+            .Paginate(pageNumber, pageSize)
             .ToListAsync();
     }
 

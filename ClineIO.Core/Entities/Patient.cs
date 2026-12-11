@@ -4,7 +4,7 @@ public class Patient : Person
 {
     protected Patient(){}
     
-    public Patient(string documentNumber, string fullname, string email, string phoneNumber, string zipCode, string passWord) : base(documentNumber, fullname, email, phoneNumber, zipCode, passWord)
+    public Patient(string documentNumber, string fullname, string email, string phoneNumber, string zipCode, string passwordHash, Role role) : base(documentNumber, fullname, email, phoneNumber, zipCode, passwordHash, role)
     {
         AppointmentsAsPatient = new List<Appointment?>();
     }

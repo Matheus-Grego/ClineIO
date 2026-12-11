@@ -19,6 +19,6 @@ public class UpdateProfessionalCommand : IRequest<Result>
     public char Gender { get; set; }
     public string Password { get; set; }
     
-    public Core.Entities.Person ToEntity() => new (DocumentNumber, FullName, Email, PhoneNumber, ZipCode,Password);
+    public Core.Entities.Person ToEntity() => new (DocumentNumber, FullName, Email, PhoneNumber, ZipCode);
 
 }

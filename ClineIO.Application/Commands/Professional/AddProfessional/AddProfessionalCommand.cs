@@ -14,7 +14,6 @@ public class AddProfessionalCommand : IRequest<Result>
     public string Credential { get; set; }
     public string Password { get; set; }
 
-    [JsonIgnore]
-    public Core.Entities.Professional ToEntity =>
-        new(DocumentNumber, FullName, Email, PhoneNumber, ZipCode, Password, Credential);
+    public Core.Entities.Professional ToEntity(Core.Entities.Role role) =>
+        new(DocumentNumber, FullName, Email, PhoneNumber, ZipCode, Password, Credential, role);
 }

@@ -14,15 +14,25 @@ public class AppointmentRepository : IAppointmentRepository
     public async Task<List<Appointment?>> GetAll(int? pageNumber, int? pageSize, Guid? tenentId)
     {
         return await _context.Appointments.AsNoTracking()
+            .Include(x => x.Patient)
+            .Include(x => x.Professional)
+            .Include(x => x.Tenent)
+            .Include(x => x.MedicalServiceCategory)
             .Where(x => !x.IsDeleted)
-            .Skip((pageNumber.Value - 1) * pageSize.Value)
-            .Take(pageSize.Value)
+            .Where(x => tenentId == null || tenentId == Guid.Empty || x.TenentId == tenentId)
+            .OrderByDescending(x => x.StartTime)
+            .Paginate(pageNumber, pageSize)
             .ToListAsync();
     }
 
     public async Task<Appointment?> GetById(Guid id)
     {
-        return await _context.Appointments.SingleOrDefaultAsync(x => x.Id == id);
+        return await _context.Appointments
+            .Include(x => x.Patient)
+            .Include(x => x.Professional)
+            .Include(x => x.Tenent)
+            .Include(x => x.MedicalServiceCategory)
+            .SingleOrDefaultAsync(x => x.Id == id);
     }
 
     public async Task Add(Appointment entity)

@@ -15,8 +15,7 @@ public class ProfessionalRepository : IProfessionalRepository
     {
         return await _context.Professionals.AsNoTracking()
             .Where(x => !x.IsDeleted && (!tenentId.HasValue || x.Tenents.Any(y => y.TenentId == tenentId.Value)))
-            .Skip((pageNumber.Value - 1) * pageSize.Value)
-            .Take(pageSize.Value)
+            .Paginate(pageNumber, pageSize)
             .ToListAsync();
     }
 
@@ -24,6 +23,7 @@ public class ProfessionalRepository : IProfessionalRepository
     {
         return await _context.Professionals
             .AsNoTracking()
+            .Include(x => x.User)
             .SingleOrDefaultAsync(x => x.Id == id);
     }
 

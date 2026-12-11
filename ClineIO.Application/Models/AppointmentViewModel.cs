@@ -46,7 +46,7 @@ public class AppointmentViewModel
         new AppointmentViewModel(appointment.Patient.FullName,
             appointment.Professional.FullName,
             appointment.Patient.DocumentNumber,
-            appointment.Tenent.Name,
+            appointment.Tenent?.Name ?? string.Empty,
             appointment.StartTime,
             appointment.EndTime,
             appointment.Price,

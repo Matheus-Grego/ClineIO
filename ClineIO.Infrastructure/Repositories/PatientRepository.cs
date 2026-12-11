@@ -15,13 +15,13 @@ public class PatientRepository : IPatientRepository
     {
         return await _context.Patients.AsNoTracking()
             .Where(x => !x.IsDeleted)
-            .Skip((pageNumber.Value - 1) * pageSize.Value)
-            .Take(pageSize.Value)
+            .Paginate(pageNumber, pageSize)
             .ToListAsync();
     }
     public async Task<Patient?> GetById(Guid patientId)
     {
         return await _context.Patients.AsNoTracking()
+            .Include(p => p.User)
             .SingleOrDefaultAsync(p => p.Id == patientId);
     }
     public async Task<Patient?> GetPatientByPatientPhoneNumber(string patientNumber)

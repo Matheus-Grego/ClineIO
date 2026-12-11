@@ -7,9 +7,11 @@ namespace ClineIO.Application.Commands.Professional.UpdateProfessional;
 public class UpdateProfessionalHandler : IRequestHandler<UpdateProfessionalCommand, Result>
 {
     private readonly IProfessionalRepository _repository;
-    public UpdateProfessionalHandler(IProfessionalRepository repository)
+    private readonly IUserRepository _userRepository;
+    public UpdateProfessionalHandler(IProfessionalRepository repository, IUserRepository userRepository)
     {
         _repository = repository;
+        _userRepository = userRepository;
     }
 
     public async Task<Result> Handle(UpdateProfessionalCommand request, CancellationToken cancellationToken)
@@ -19,6 +21,8 @@ public class UpdateProfessionalHandler : IRequestHandler<UpdateProfessionalComma
         {
             return Result.Failure("Professional not found");
         }
+        if (await _userRepository.EmailExists(request.Email, result.Id))
+            return Result.Failure("Email já cadastrado");
         var person = request.ToEntity();
         result.UpdateUser(person);
         await _repository.Update(result);

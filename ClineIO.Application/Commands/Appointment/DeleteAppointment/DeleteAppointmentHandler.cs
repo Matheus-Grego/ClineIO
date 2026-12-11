@@ -16,7 +16,7 @@ public class DeleteAppointmentHandler : IRequestHandler<DeleteAppointmentCommand
     {
         var result = await _repository.GetById(request.Id);
         result.CancelAppointment();
-        _repository.Update(result);
+        await _repository.Update(result);
         return Result.Success;
     }
 }

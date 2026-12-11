@@ -8,9 +8,11 @@ namespace ClineIO.Application.Commands.Patient.UpdatePatient;
 public class UpdatePatientHandler : IRequestHandler<UpdatePatientCommand, Result>
 {
     private readonly IPatientRepository _repository;
-    public UpdatePatientHandler(IPatientRepository repository)
+    private readonly IUserRepository _userRepository;
+    public UpdatePatientHandler(IPatientRepository repository, IUserRepository userRepository)
     {
         _repository = repository;
+        _userRepository = userRepository;
     }
     public async Task<Result> Handle(UpdatePatientCommand request, CancellationToken cancellationToken)
     {
@@ -19,6 +21,8 @@ public class UpdatePatientHandler : IRequestHandler<UpdatePatientCommand, Result
         {
             return Result.Failure("User not found");
         }
+        if (await _userRepository.EmailExists(request.Email, result.Id))
+            return Result.Failure("Email já cadastrado");
         var person = request.ToEntity();
         result.UpdateUser(person);
         await _repository.Update(result);
