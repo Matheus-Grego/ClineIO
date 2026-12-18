@@ -1,0 +1,38 @@
+# Build output
+bin/
+obj/
+*bin\\Debug/
+*bin\\Release/
+*obj\\Debug/
+*obj\\Release/
+[Dd]ebug/
+[Rr]elease/
+*.dll
+*.exe
+*.pdb
+*.cache
+
+# IDEs
+.idea/
+.vs/
+.vscode/
+*.iml
+*.user
+*.suo
+*.DotSettings.user
+_ReSharper.Caches/
+riderModule.iml
+
+# NuGet
+/packages/
+*.nupkg
+
+# Secrets / credenciais locais
+credential.json
+token.json/
+.env
+
+# Logs e OS
+*.log
+.DS_Store
+Thumbs.db
